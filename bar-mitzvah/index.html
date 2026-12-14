@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעקב בר המצווה</title>
+<meta name="claude:search" content="דף מעקב בעברית לתכנון בר מצווה: כל התחומים בדף אחד, עם מד התקדמות לכל תחום ומד כולל. מסמנים משימות, מוסיפים משימות משלכם, ממלאים פרטים שנאספו והערות, ורושמים שקילות למעקב ירידה במשקל. עיצוב בכחול ולבן בהשראת פסי טלית, בדומה לצ'קליסט או לוח תכנון אירוע.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d132b);--ink:light-dark(#141a3a,#eef1ff);--mut:light-dark(#5a6283,#a8b0d3);--blue:#20408f;--band:light-dark(#20408f,#16285c);--sky:light-dark(#e8efff,#18214a);--line:light-dark(#d5ddf2,#2a3566);--acc:#e2552f;--ok:light-dark(#20408f,#8aa6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+html{scroll-padding-top:16px}
+h1,h2{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:28px 0 0}
+header .top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(34px,6vw,52px)}
+.sub{color:#cfdaff;margin:6px 0 0}
+.when{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.when label{font-size:14px;color:#cfdaff}
+.when input{font:16px Heebo,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid #6f8be0;background:#fff;color:#141a3a;min-height:44px}
+.big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;margin:28px 0 22px}
+.big b{font:900 clamp(56px,11vw,96px)/1 "Frank Ruhl Libre",serif}
+.big .bar{height:18px;background:rgba(255,255,255,.18)}
+.big .bar i{background:#fff}
+.big small{grid-column:2;color:#cfdaff;font-size:15px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .4s}
+.ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding-bottom:26px}
+.ov a{display:block;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16)}
+.ov a:hover,.ov a:focus-visible{background:rgba(255,255,255,.2);outline:2px solid #fff}
+.ov .r{display:flex;justify-content:space-between;gap:8px;font-weight:500;font-size:15px;margin-bottom:8px}
+.ov .bar{background:rgba(255,255,255,.2)}.ov .bar i{background:#fff}
+.ov a.full .bar i{background:#ffcf5a}
+.stripes{height:34px;background:repeating-linear-gradient(180deg,#fff 0 6px,var(--band) 6px 10px,#fff 10px 13px,var(--band) 13px 22px,#fff 22px 34px)}
+:root[data-theme=dark] .stripes{opacity:.85}
+.next{padding:30px 0 8px}
+.next h2,.area h2{font-size:clamp(24px,3.4vw,32px)}
+.nl{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.nl li{background:var(--sky);border-radius:10px;padding:4px 12px}
+.st{font-size:14px;color:var(--mut);margin:8px 0 0}
+main{padding-bottom:60px}
+.area{border-top:1px solid var(--line);margin-top:26px}
+.area summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:20px 0 14px}
+.area summary::-webkit-details-marker{display:none}
+.area summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:6px}
+.area summary .pc{font:700 26px "Frank Ruhl Libre",serif;color:var(--ok)}
+.area summary .bar{grid-column:1/-1;height:10px}
+.area summary .hint{grid-column:1/-1;color:var(--mut);font-size:15px;margin-top:-4px}
+.area[open] summary .pc::after{content:""}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-bottom:10px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+h3{font-size:17px;margin:4px 0 8px;color:var(--ok)}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:flex;align-items:flex-start;gap:6px;border-bottom:1px solid var(--line)}
+.tk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;flex:1;cursor:pointer;min-height:44px}
+.tk input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--blue);flex:none}
+.tk small{display:block;color:var(--mut);font-size:13px}
+.tk small.late{color:var(--acc);font-weight:700}
+.tk:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
+.del{background:none;border:0;color:var(--mut);font-size:20px;width:44px;height:44px;cursor:pointer;border-radius:8px}
+.del:hover{color:var(--acc)}
+form.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+input[type=text],input[type=number],input[type=date],textarea,select{font:16px Heebo,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+form.add input{flex:1 1 180px;width:auto}
+form.add select{width:auto;flex:none}
+button.b{font:500 16px Heebo,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:0 18px;min-height:44px;cursor:pointer}
+:root[data-theme=dark] button.b{background:#3b5cc4}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.tk:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:1px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.fg label{font-size:14px;color:var(--mut);display:grid;gap:3px}
+textarea{min-height:110px;resize:vertical;margin-top:10px;line-height:1.5}
+.tip{background:var(--sky);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.wl{list-style:none;padding:0;margin:10px 0 22px;display:flex;flex-wrap:wrap;gap:6px}
+.wl li{background:var(--sky);border-radius:99px;padding:3px 6px 3px 12px;font-size:14px;display:flex;align-items:center;gap:4px}
+.wl .del{width:28px;height:28px;font-size:16px}
+#badge{position:fixed;bottom:12px;inset-inline-start:12px;margin:0;background:var(--band);color:#fff;font-size:14px;padding:6px 14px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.2);z-index:5;max-width:calc(100% - 24px)}#badge:empty{display:none}
+.vsec{padding:0 0 18px}.vtw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:10px}
+.vt{width:100%;border-collapse:collapse;font-size:15px}
+.vt th,.vt td{text-align:start;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.vt th{color:var(--mut);font-weight:500;font-size:14px;background:var(--sky)}
+.vt tr:last-child td{border-bottom:0}.vt tr.on td{background:var(--sky)}
+.vb{font:700 15px Heebo,sans-serif;color:var(--ok);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;min-height:44px;text-align:start}
+.vd{background:var(--sky);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.vd textarea{background:var(--bg)}.vd input{background:var(--bg)}
+.vda{display:flex;gap:10px;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+.del2{font:500 15px Heebo,sans-serif;background:none;border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
+footer{color:var(--mut);font-size:14px;padding:20px 0 40px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>בר המצווה, דצמבר 2027</h1>
+    <p class="sub" id="cd">מחשב כמה זמן נשאר…</p>
+   </div>
+   <div class="when">
+    <label for="evd">תאריך האירוע</label>
+    <input type="date" id="evd">
+   </div>
+  </div>
+  <div class="big">
+   <b id="tot">0%</b>
+   <div class="bar"><i id="totbar"></i></div>
+   <small id="totsm">התקדמות כוללת בכל התחומים</small>
+  </div>
+  <nav class="ov" id="ov" aria-label="כל התחומים"></nav>
+ </div>
+ <div class="stripes" aria-hidden="true"></div>
+</header>
+<div class="wrap">
+ <section class="next">
+  <h2>הדברים הבאים בתור</h2>
+  <ul class="nl" id="nl"></ul>
+  <p class="st" id="sync">טוען נתונים שמורים…</p>
+ </section>
+ <main id="areas"></main>
+ <p id="badge" role="status" aria-live="polite"></p>
+ <footer>המשימות והמועדים הם הצעה לפי לוח זמנים מקובל לבר מצווה. אפשר לסמן, למחוק משימות שהוספתם ולהוסיף חדשות. הכל נשמר אוטומטית.</footer>
+</div>
+<script>
+{
+const A=[
+{id:'venue',n:'אולם ומקום לאירוע',h:'כ-70 איש, מודרני וחדשני',f:[['name','שם המקום'],['contact','איש קשר וטלפון'],['price','מחיר (למנה או כולל)'],['status','סטטוס / מועד חתימה']],t:[
+['v1','להגדיר סגנון: לופט, גג, גלריה, מסעדת שף או וילה',12],['v2','רשימה של 5 עד 8 מקומות שמתאימים ל-60 עד 80 איש',12],['v3','לבקר לפחות ב-3 מקומות ולהשוות הצעות מחיר',11],['v4','לבדוק כשרות, נגישות, חניה ומרחק לאורחים',11],['v5','לחתום חוזה ולשלם מקדמה',10],['v6','רעיונות חדשניים: קיר LED, תאורה, הקרנות, עמדת צילום',4],['v7','טעימות ותפריט סופי',3],['v8','אישור סופי של מספר מנות',0.5]]},
+{id:'budget',n:'תקציב',h:'כמה, על מה, ומה כבר שולם',f:[['total','תקציב כולל (₪)'],['paid','שולם עד כה (₪)'],['gifts','צפי מתנות (₪)']],t:[
+['b1','לקבוע תקציב כולל ולחלק אותו לסעיפים',12],['b2','לפתוח טבלת הוצאות ומקדמות',12],['b3','בדיקת תקציב אחרי סגירת הספקים הגדולים',6],['b4','תשלומים סופיים לספקים',0]]},
+{id:'guests',n:'רשימת מוזמנים',h:'את מי להזמין',f:[['planned','מספר מוזמנים מתוכנן'],['yes','אישרו הגעה'],['family','משפחה (כמה)'],['friends','חברים של ההורים (כמה)'],['kids','חברים של הבן (כמה)']],t:[
+['g1','רשימה ראשונית: משפחה קרובה ומורחבת',11],['g2','רשימה ראשונית: חברים של ההורים',11],['g3','רשימה עם הבן: חברים מהכיתה ומהחוגים',10],['g4','צמצום ל-70 וקביעת סדרי עדיפויות',10],['g5','איסוף מספרי טלפון לכל המוזמנים',6],['g6','אישורי הגעה',1],['g7','סידורי ישיבה',0.5]]},
+{id:'invites',n:'הזמנות',h:'שמרו את התאריך, עיצוב ושליחה',f:[['designer','מעצב / אתר'],['sent','תאריך שליחה']],t:[
+['i1','שמרו את התאריך למשפחה ולחברים קרובים',6],['i2','עיצוב הזמנה דיגיטלית (ומודפסת לסבים)',4],['i3','שליחת ההזמנות ומערכת אישורי הגעה',2],['i4','תזכורת שבוע לפני',0.25]]},
+{id:'parasha',n:'לימוד הפרשה',h:'העלייה לתורה וההפטרה',f:[['heb','תאריך עברי של יום ההולדת ה-13'],['parasha','פרשת השבוע'],['teacher','מורה לבר מצווה'],['days','ימי שיעור קבועים']],t:[
+['p1','לברר את התאריך העברי ואת הפרשה',12],['p2','למצוא מורה לבר מצווה',11],['p3','להחליט על היקף: מפטיר והפטרה או הפרשה כולה',11],['p4','שיעור שבועי קבוע',10],['p5','הקלטות ותרגול בבית 10 דקות ביום',8],['p6','לכתוב את הדרשה עם הבן',3],['p7','חזרה בבית הכנסת על ספר התורה עצמו',1]]},
+{id:'tefillin',n:'תפילין וטלית',h:'',f:[['seller','סופר / חנות'],['date','מועד הנחה ראשונה']],t:[
+['f1','לבחור סופר או חנות אמינה ולהזמין תפילין',6],['f2','טלית ותיק רקום',4],['f3','לקבוע מועד ומקום להנחת תפילין ראשונה',2],['f4','ללמד את הבן להניח לבד',1]]},
+{id:'shabbat',n:'שבת חתן',h:'התפילה, העלייה והקידוש',f:[['shul','בית הכנסת'],['gabbai','רב / גבאי'],['place','מקום לינה ואוכל'],['kiddush','קייטרינג לקידוש']],t:[
+['s1','לתאם תאריך עם הרב או הגבאי',10],['s2','להחליט: שבת בבית הכנסת השכונתי או שבת חתן במלון או מתחם',9],['s3','להזמין לינה וארוחות לשבת אם צריך',8],['s4','קידושא רבה אחרי התפילה',3],['s5','רשימת עליות לתורה לבני המשפחה',1],['s6','סוכריות רכות ושקיות לזריקה',1]]},
+{id:'program',n:'תוכנית האירוע',h:'מה קורה ומתי בערב',f:[['theme','קונספט / נושא'],['host','מנחה או מפיק'],['start','שעת התחלה']],t:[
+['e1','לבחור קונספט ונושא עם הבן',8],['e2','לו"ז הערב: קבלת פנים, כניסה, נאומים, ריקודים',4],['e3','סרטון ילדות או מצגת',3],['e4','מנחה או מפיק ליום האירוע',3],['e5','הדלקת 13 נרות: מי מדליק ומה אומרים',2],['e6','נאומים של ההורים והסבים',1],['e7','חזרה גנרלית במקום',0.25]]},
+{id:'media',n:'צילום, מוזיקה ובידור',h:'',f:[['photo','צלם'],['dj','DJ / להקה'],['extra','אטרקציות']],t:[
+['m1','צלם סטילס ווידאו',8],['m2','DJ',8],['m3','עמדת צילום או מגנטים',4],['m4','צילומי חוץ לפני האירוע',2],['m5','פלייליסט שהבן בוחר',1]]},
+{id:'clothes',n:'ביגוד ומראה',h:'',f:[['notes','מידות וחנויות']],t:[
+['c1','בגדים לבן לשבת חתן ולאירוע',2],['c2','בגדים להורים ולאחים',2],['c3','תספורת',0.1]]},
+{id:'confidence',n:'ביטחון מול קהל',h:'אימון הבן לעמוד מול אנשים',f:[['coach','חוג / מאמן'],['progress','מה כבר הצליח']],tip:'כדאי להתחיל בקטן ולהגדיל בהדרגה: מול המשפחה, אחר כך מול חברים, ורק אז מול קהל אמיתי עם מיקרופון.',t:[
+['k1','שיחה עם הבן: מה מלחיץ אותו ומה חשוב לו',12],['k2','חוג תיאטרון, אימפרוביזציה או נאום',11],['k3','לקרוא משהו בקול בארוחת שישי פעם בשבוע',10],['k4','להציג משהו קצר מול חברים',7],['k5','לקרוא פסוק או תפילה בבית הכנסת לפני הבר מצווה',6],['k6','לתרגל את הדרשה מול מצלמה ולצפות יחד',3],['k7','לתרגל במקום האירוע עם מיקרופון',0.5]]},
+{id:'fitness',n:'כושר וירידה במשקל',h:'אורן ומירית, כל אחד עם מעקב ויעד משלו',f:[['gym','מסגרת אימון'],['days','ימי אימון']],tip:'10 ק"ג בשנה הם בערך 200 גרם בשבוע, קצב בריא ובר השגה. המד של התחום מתעדכן לפי השקילות של שניכם.',t:[
+['x1','בדיקת דם ושיחה עם רופא המשפחה',12],['x2','לבחור מסגרת: חדר כושר, ריצה או מאמן אישי',12],['x3','יעד: 3 אימונים בשבוע',11],['x4','תוכנית תזונה עם דיאטנית',11],['x5','יעד ביניים: מינוס 4 ק"ג',8],['x6','יעד ביניים: מינוס 7 ק"ג',5],['x7','מינוס 10 ק"ג',1]]}
+];
+const KEY='bm2027-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const SEED={venue:{custom:[],done:{v2:true},f:{name:'מעדנא',price:'מ-440 ₪ לאורח (כ-30,800 ₪ ל-70 איש), לפי RSRV',status:'לבקש הצעת מחיר וטעימה'},notes:'5 המקומות המומלצים לעד 70 איש (נבדק 14.12.2026):\n1. West Garden, רעננה: 5.0 בגוגל מ-70 ביקורות. כשר, 50-120 איש, מ-200 ₪ לאורח.\n2. מעדנא, רעננה: 4.8 מ-59 ביקורות. כשר (רבנות רעננה), קומה 11 עם מרפסת גג, 20-120 איש, מ-440 ₪ לאורח. אי אפשר לשכור בלי אוכל. כדאי לבקש טעימה.\n3. Glow, הרצליה: 4.7 מ-139, רבות על בנות מצווה. אין פרטים על כשרות ומחיר.\n4. קמיליון, רעננה: 4.4 מ-107. כשר למהדרין, חבילה 12,000-14,000 ₪.\n5. היישה, כפר סבא: 4.4 מ-2,139, רובן על הבר. לא כשר.\nירד מהרשימה: לואי רעננה (מקום מיושן, אוכל לא טעים).\nבהוד השרון לא נמצא מקום שמתאים בוודאות ל-70 איש.\nלא נבדק: נוסח הביקורות השליליות בגוגל, פייסבוק ו-easy.',ts:1797259400000}};
+for(const k in SEED){const l=S[k];if(!l||(l.ts||0)<SEED[k].ts){const o=l&&l.open;S[k]=JSON.parse(JSON.stringify(SEED[k]));if(o!=null)S[k].open=o}}
+let DB=null;
+const st=id=>{const o=S[id]||(S[id]={});o.done=o.done||{};o.custom=o.custom||[];o.f=o.f||{};if(o.notes==null)o.notes='';return o};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const VDEF=[
+{id:'wg',name:'West Garden',city:'רעננה',rating:'5.0 (70 ביקורות)',cap:'50-120',kosher:'כשר, תפריט חלבי או בשרי',price:'מ-200 ₪ לאורח, אוכל ושתייה',contact:'',status:'',notes:'גינה אורבנית אינטימית. כל 70 הביקורות בגוגל 5 כוכבים, 13 מהן על בר או בת מצווה. שבחים למנהל ולצוות, יחס אישי, מקום יפה ומסודר. רוב הביקורות על אירועים אחרים.'},
+{id:'md',name:'מעדנא',city:'רעננה',rating:'4.8 (59 ביקורות)',cap:'20-120',kosher:'כשר, רבנות רעננה',price:'מ-440 ₪ לאורח (כ-30,800 ₪ ל-70)',contact:'',status:'לבקש הצעת מחיר וטעימה',notes:'מתחם שף בקומה 11 עם מרפסת גג ונוף. אי אפשר לשכור בלי אוכל. 54 מתוך 59 ב-5 כוכבים, 2 של כוכב אחד. 7 חוות דעת חיוביות ב-RSRV ובאתרי מדריכים, ביניהן חברה שעושה שם אירוע לכ-70 איש כבר שלוש שנים. בר מצווה לפני 3 שבועות: "מצוין בכל דבר". אפשר לברר פעילות ספורט או סדנת בישול לנערים.'},
+{id:'gl',name:'Glow',city:'הרצליה',rating:'4.7 (139 ביקורות)',cap:'40-100',kosher:'לא כתוב באתר',price:'לא מפורסם',contact:'',status:'',notes:'מועדון מודרני, 44 ביקורות על בת מצווה. שבחים לדי ג\'יי, לצילום ולתמורה. 11 ביקורות של 1-2 כוכבים. מתאים יותר למסיבת נערים מלאירוע משפחתי.'},
+{id:'km',name:'קמיליון',city:'רעננה',rating:'4.4 (107 ביקורות)',cap:'30-110',kosher:'מהדרין',price:'חבילה 12,000-14,000 ₪',contact:'',status:'',notes:'מועדון עם מסך 360 מעלות, במה ומפעיל. 10 מתוך 10 ב-RSRV. הכי הרבה ביקורות נמוכות מבין החמישה (19 של 1-3 כוכבים).'},
+{id:'hy',name:'היישה',city:'כפר סבא',rating:'4.4 (2,139 ביקורות)',cap:'20-100',kosher:'לא כשר, פתוח בשבת',price:'מ-200 ₪ לאורח',contact:'',status:'',notes:'בר מסעדה עם חדרים פרטיים. רוב הביקורות על הבר, רק 8 על בר מצווה.'}];
+const VF=[['name','שם המקום'],['city','עיר'],['rating','דירוג בגוגל'],['cap','קיבולת'],['kosher','כשרות'],['price','מחיר'],['contact','איש קשר וטלפון'],['status','סטטוס']];
+const vens=()=>{const s=st('venue');if(!Array.isArray(s.venues))s.venues=JSON.parse(JSON.stringify(VDEF));return s.venues};
+const vrows=()=>{const s=st('venue');return vens().map(v=>{const on=s.vsel===v.id;return `<tr class="${on?'on':''}"><td><button type="button" class="vb" data-vsel="${esc(v.id)}" aria-expanded="${on}">${esc(v.name||'מקום חדש')}</button></td><td>${esc(v.city)}</td><td>${esc(v.rating)}</td><td>${esc(v.cap)}</td><td>${esc(v.kosher)}</td><td>${esc(v.price)}</td><td>${esc(v.status)}</td></tr>`}).join('')};
+const vdet=v=>`<div class="vd"><h3>הפרטים של ${esc(v.name||'המקום')}</h3><div class="fg">${VF.map(([k,l])=>`<label>${esc(l)}<input type="text" data-v="${esc(v.id)}" data-vf="${k}" value="${esc(v[k])}"></label>`).join('')}</div><textarea data-v="${esc(v.id)}" data-vf="notes" placeholder="חוות דעת, הצעות מחיר, רשמים מביקור…" aria-label="הערות על המקום">${esc(v.notes)}</textarea><div class="vda"><button type="button" class="b" data-vclose="1">סגירה</button><button type="button" class="del2" data-vdel="${esc(v.id)}">מחיקת המקום</button></div></div>`;
+const venueHtml=()=>{const s=st('venue');const sel=vens().find(v=>v.id===s.vsel);return `<h3>מקומות לאירוע</h3><p class="st" style="margin:0 0 8px">לוחצים על שם המקום כדי לראות ולערוך את הפרטים.</p><div class="vtw"><table class="vt"><thead><tr><th>מקום</th><th>עיר</th><th>דירוג בגוגל</th><th>קיבולת</th><th>כשרות</th><th>מחיר</th><th>סטטוס</th></tr></thead><tbody id="vtb">${vrows()}</tbody></table></div>${sel?vdet(sel):''}<button type="button" class="b" data-vadd="1">הוספת מקום</button>`};
+const vrender=f=>{const el=$('#vsec');if(el)el.innerHTML=venueHtml();if(f){const i=document.querySelector(`[data-v="${CSS.escape(f)}"][data-vf="name"]`);if(i)i.focus()}};
+const evDate=()=>{const v=st('settings').f.date;if(v&&/^\d{4}-\d\d-\d\d$/.test(v)){const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)}return new Date(2027,11,1)};
+const due=m=>{const r=new Date(evDate());r.setDate(r.getDate()-Math.round(m*30.4));return r};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const fmt=d=>d.toLocaleDateString('he-IL',{month:'long',year:'numeric'});
+const tasks=a=>a.t.map(x=>({id:x[0],t:x[1],m:x[2]})).concat(st(a.id).custom);
+const P=[['oren','אורן'],['mirit','מירית']];
+const fz=()=>{const s=st('fitness');if(s.f.w0&&!s.f.w0_oren){s.f.w0_oren=s.f.w0}delete s.f.w0;if(s.w&&s.w.length&&!s.w_oren){s.w_oren=s.w}delete s.w;return s};
+const weights=k=>(fz()['w_'+k]||[]).slice().sort((x,y)=>x.d<y.d?-1:1);
+const goal=k=>parseFloat(fz().f['goal_'+k])||10;
+const lost=k=>{const w0=parseFloat(fz().f['w0_'+k]);const ws=weights(k);if(!w0||!ws.length)return null;return w0-ws[ws.length-1].kg};
+
+function pct(a){
+ if(a.id==='fitness'){const ps=P.map(([k])=>[lost(k),goal(k)]).filter(x=>x[0]!=null);if(ps.length)return Math.round(ps.reduce((n,[l,g])=>n+Math.max(0,Math.min(100,l/g*100)),0)/ps.length)}
+ const ts=tasks(a);if(!ts.length)return 0;const d=st(a.id).done;
+ return Math.round(ts.filter(t=>d[t.id]).length/ts.length*100)}
+function dueTag(m,done){const d=due(m);const late=!done&&d<today();return `<small class="${late?'late':''}">${late?'באיחור · ':''}${m<=0?'ביום האירוע':'עד '+esc(fmt(d))}</small>`}
+function taskLi(a,t,showArea){
+ const done=!!st(a.id).done[t.id];const custom=String(t.id).startsWith('u');
+ return `<li><label class="tk"><input type="checkbox" data-a="${a.id}" data-t="${esc(t.id)}" ${done?'checked':''}><span>${esc(t.t)}${showArea?' <small>'+esc(a.n)+'</small>':''}${dueTag(t.m,done)}</span></label>${custom&&!showArea?`<button class="del" type="button" data-del="${esc(t.id)}" data-a="${a.id}" aria-label="מחיקת משימה">×</button>`:''}</li>`}
+function areaHtml(a){
+ const s=st(a.id);const ts=tasks(a).slice().sort((x,y)=>y.m-x.m);
+ const fit=a.id==='fitness'?P.map(([k,nm])=>`<h3>שקילות של ${nm}</h3><div class="fg"><label>משקל התחלתי (ק"ג)<input type="text" inputmode="decimal" data-a="fitness" data-f="w0_${k}" value="${esc(fz().f['w0_'+k])}"></label><label>יעד ירידה (ק"ג)<input type="text" inputmode="decimal" data-a="fitness" data-f="goal_${k}" placeholder="10" value="${esc(fz().f['goal_'+k])}"></label></div><form class="add" data-w="${k}"><input type="number" step="0.1" min="30" max="250" inputmode="decimal" placeholder="משקל היום של ${nm}" aria-label="משקל היום של ${nm}"><button class="b">רישום</button></form><p class="st" id="wsum_${k}"></p><ul class="wl" id="wl_${k}"></ul>`).join('')+'<p></p>':'';
+ return `<details class="area" id="${a.id}" ${s.open?'open':''}><summary><h2>${esc(a.n)}</h2><span class="pc" data-pc="${a.id}">0%</span><div class="bar"><i data-bar="${a.id}"></i></div>${a.h?`<span class="hint">${esc(a.h)}</span>`:''}</summary>
+ ${a.id==='venue'?'<div class="vsec" id="vsec">'+venueHtml()+'</div>':''}<div class="cols"><div>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}<h3>משימות</h3><ul class="tl" data-tl="${a.id}">${ts.map(t=>taskLi(a,t)).join('')}</ul>
+ <form class="add" data-add="${a.id}"><input type="text" placeholder="משימה חדשה" aria-label="משימה חדשה"><select aria-label="מתי"><option value="9">בעוד כמה חודשים</option><option value="11">כבר עכשיו</option><option value="6">חצי שנה לפני</option><option value="3">3 חודשים לפני</option><option value="1">חודש לפני</option><option value="0.25">שבוע לפני</option></select><button class="b">הוספה</button></form></div>
+ <div>${fit}<h3>פרטים שנאספו</h3><div class="fg">${a.f.map(([k,l])=>`<label>${esc(l)}<input type="text" data-a="${a.id}" data-f="${k}" value="${esc(s.f[k])}"></label>`).join('')}</div>
+ <textarea data-a="${a.id}" data-n="1" placeholder="הערות, רעיונות, טלפונים, הצעות מחיר…" aria-label="הערות">${esc(s.notes)}</textarea></div></div></details>`}
+function renderAreas(){$('#areas').innerHTML=A.map(areaHtml).join('');$('#ov').innerHTML=A.map(a=>`<a href="#${a.id}" data-go="${a.id}"><div class="r"><span>${esc(a.n)}</span><span data-pc="${a.id}">0%</span></div><div class="bar"><i data-bar="${a.id}"></i></div></a>`).join('');$('#evd').value=st('settings').f.date||'';renderWeights();update()}
+function renderWeights(){for(const[k]of P){
+ const ul=$('#wl_'+k);if(!ul)return;const ws=weights(k);
+ ul.innerHTML=ws.slice(-12).map(w=>`<li>${esc(new Date(w.d+'T12:00').toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}))}: <b>${esc(w.kg)}</b><button class="del" type="button" data-wd="${esc(w.d)}" data-p="${k}" aria-label="מחיקת שקילה">×</button></li>`).join('');
+ const l=lost(k),g=goal(k);$('#wsum_'+k).textContent=l==null?'מלאו משקל התחלתי ורשמו שקילה כדי לראות התקדמות.':(l>=0?`ירדו ${l.toFixed(1)} מתוך ${g} ק"ג`:`עלייה של ${(-l).toFixed(1)} ק"ג מההתחלה`)}}
+function update(){
+ let sum=0;for(const a of A){const p=pct(a);sum+=p;document.querySelectorAll(`[data-pc="${a.id}"]`).forEach(e=>e.textContent=p+'%');document.querySelectorAll(`[data-bar="${a.id}"]`).forEach(e=>e.style.width=p+'%');const ov=document.querySelector(`[data-go="${a.id}"]`);if(ov)ov.classList.toggle('full',p===100)}
+ const t=Math.round(sum/A.length);$('#tot').textContent=t+'%';$('#totbar').style.width=t+'%';
+ const all=A.flatMap(a=>tasks(a).length);const dn=A.reduce((n,a)=>n+tasks(a).filter(x=>st(a.id).done[x.id]).length,0);
+ $('#totsm').textContent=`התקדמות כוללת: ${dn} מתוך ${all.reduce((x,y)=>x+y,0)} משימות הושלמו, ממוצע של ${A.length} תחומים`;
+ const days=Math.round((evDate()-today())/864e5);
+ $('#cd').textContent=(days>0?`עוד ${days} ימים (כ-${Math.round(days/30.4)} חודשים)`:days===0?'היום!':'האירוע עבר, מזל טוב!')+(st('settings').f.date?'':' · תאריך משוער, אפשר לעדכן בצד');
+ const open=A.flatMap(a=>tasks(a).filter(x=>!st(a.id).done[x.id]).map(x=>[a,x])).sort((p,q)=>q[1].m-p[1].m).slice(0,6);
+ $('#nl').innerHTML=open.length?open.map(([a,x])=>taskLi(a,x,true)).join(''):'<li>הכל סומן. מזל טוב!</li>'}
+function local(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const timers={},busy={},again={};
+function save(id){st(id).ts=Date.now();local();setSync(DB?'שומר…':'נשמר בדפדפן הזה, ממתין לחיבור לחשבון…');if(!DB)return;clearTimeout(timers[id]);timers[id]=setTimeout(()=>{delete timers[id];push(id)},400)}
+function flush(){for(const id in timers){clearTimeout(timers[id]);delete timers[id];push(id)}}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});document.addEventListener('focusout',flush);
+async function push(id){if(!DB)return;if(busy[id]){again[id]=true;return}busy[id]=true;
+ try{await DB.doc('areas/'+id).set(JSON.parse(JSON.stringify(S[id])));if(!Object.keys(timers).length)setSync('נשמר ✓ בחשבון שלך, זמין מכל מכשיר')}catch(e){setSync('השמירה בענן נכשלה, הנתונים נשמרו בדפדפן הזה. נסו שוב בעוד רגע')}
+ busy[id]=false;if(again[id]){again[id]=false;push(id)}}
+const setSync=t=>{$('#sync').textContent=t;$('#badge').textContent=t};
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.matches('input[type=checkbox][data-t]')){const a=el.dataset.a,t=el.dataset.t;st(a).done[t]=el.checked;if(!el.checked)delete st(a).done[t];
+  document.querySelectorAll(`input[data-a="${a}"][data-t="${CSS.escape(t)}"]`).forEach(c=>c.checked=el.checked);save(a);update()}
+ if(el.id==='evd'){st('settings').f.date=el.value;save('settings');const op=document.activeElement;A.forEach(a=>{const ul=document.querySelector(`[data-tl="${a.id}"]`);ul.innerHTML=tasks(a).slice().sort((x,y)=>y.m-x.m).map(t=>taskLi(a,t)).join('')});update()}});
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.dataset.v){const v=vens().find(x=>x.id===el.dataset.v);if(v){v[el.dataset.vf]=el.value;const tb=$('#vtb');if(tb&&el.dataset.vf!=='notes')tb.innerHTML=vrows();save('venue')}return}
+ const a=el.dataset.a;if(!a)return;
+ if(el.dataset.f){st(a).f[el.dataset.f]=el.value;save(a);if(a==='fitness'&&/^(w0|goal)_/.test(el.dataset.f)){renderWeights();update()}}
+ else if(el.dataset.n){st(a).notes=el.value;save(a)}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('area')){const s=st(d.id);if(!!s.open!==d.open){s.open=d.open;local()}}},true);
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.dataset.w){const k=f.dataset.w;const v=parseFloat(f.querySelector('input').value);if(!(v>20&&v<300))return;const t=today();const d=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;const s=fz();s['w_'+k]=(s['w_'+k]||[]).filter(x=>x.d!==d);s['w_'+k].push({d,kg:v});if(!s.f['w0_'+k]){s.f['w0_'+k]=String(v);const i=document.querySelector(`[data-f="w0_${k}"]`);if(i)i.value=v}f.reset();save('fitness');renderWeights();update();return}
+ const a=f.dataset.add;if(!a)return;const inp=f.querySelector('input');const txt=inp.value.trim();if(!txt)return;
+ const area=A.find(x=>x.id===a);st(a).custom.push({id:'u'+Date.now().toString(36),t:txt,m:parseFloat(f.querySelector('select').value)});inp.value='';
+ document.querySelector(`[data-tl="${a}"]`).innerHTML=tasks(area).slice().sort((x,y)=>y.m-x.m).map(t=>taskLi(area,t)).join('');save(a);update();inp.focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');const g=e.target.closest('[data-go]');
+ if(g){const d=document.getElementById(g.dataset.go);if(d){d.open=true}}
+ if(!b)return;
+ if(b.dataset.vsel){const s=st('venue');s.vsel=s.vsel===b.dataset.vsel?null:b.dataset.vsel;local();vrender();const d=document.querySelector('.vd');if(d)d.scrollIntoView({block:'nearest'});return}
+ if(b.dataset.vclose){st('venue').vsel=null;local();vrender();return}
+ if(b.dataset.vadd){const id='v'+Date.now().toString(36);const o={id};VF.forEach(([k])=>o[k]='');o.notes='';vens().push(o);st('venue').vsel=id;save('venue');vrender(id);return}
+ if(b.dataset.vdel){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='ללחוץ שוב כדי למחוק';return}const s=st('venue');s.venues=vens().filter(x=>x.id!==b.dataset.vdel);s.vsel=null;save('venue');vrender();return}
+ if(b.dataset.del){const a=b.dataset.a;const s=st(a);s.custom=s.custom.filter(x=>x.id!==b.dataset.del);delete s.done[b.dataset.del];const area=A.find(x=>x.id===a);document.querySelector(`[data-tl="${a}"]`).innerHTML=tasks(area).slice().sort((x,y)=>y.m-x.m).map(t=>taskLi(area,t)).join('');save(a);update()}
+ if(b.dataset.wd){const s=fz(),k='w_'+b.dataset.p;s[k]=(s[k]||[]).filter(x=>x.d!==b.dataset.wd);save('fitness');renderWeights();update()}});
+renderAreas();
+if(location.hash){const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true}
+setSync('נשמר בדפדפן הזה');
+(async()=>{let db=null;
+ try{db=await Promise.race([window.claude&&claude.use?claude.use('db'):null,new Promise(r=>setTimeout(()=>r(null),15000))])}catch(e){}
+ if(!db){setSync('הנתונים נשמרים בדפדפן הזה בלבד');return}
+ setSync('מסנכרן…');
+ try{const snap=await Promise.race([db.collection('areas').get(),new Promise((_,j)=>setTimeout(()=>j(new Error('t')),10000))]);
+  const got={};for(const d of snap.docs){const id=d.id??d.ref?.id??String(d.path||'').split('/').pop();if(id)got[id]=JSON.parse(JSON.stringify(d.data()))}
+  if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length){setSync('לא הצלחתי לסנכרן כרגע, הנתונים נשמרים בדפדפן');return}
+  const before=JSON.stringify(S);const up=[];
+  for(const k of new Set([...Object.keys(S),...Object.keys(got)])){const l=S[k],r=got[k];
+   if(!r){if(l&&l.ts)up.push(k);continue}
+   if(l&&(l.ts||0)>(r.ts||0)){up.push(k);continue}
+   const open=l&&l.open;S[k]=r;if(open!=null)S[k].open=open}
+  DB=db;local();if(JSON.stringify(S)!==before)renderAreas();
+  if(location.hash){const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true}
+  for(const k of up)push(k);
+  setSync('נשמר אוטומטית בחשבון שלך, זמין מכל מכשיר')}
+ catch(e){setSync('לא הצלחתי לסנכרן כרגע, הנתונים נשמרים בדפדפן')}})();
+}
+</script>
+</body>
+</html>
